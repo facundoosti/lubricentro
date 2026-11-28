@@ -181,7 +181,8 @@ RSpec.describe "Api::V1::Customers", type: :request do
       it 'returns not found error' do
         expect(response).to have_http_status(:not_found)
         expect(json_response[:success]).to be false
-        expect(json_response[:errors]).to include('Customer not found')
+        expect(json_response[:errors]).to include('Cliente no encontrado')
+        expect(json_response[:message]).to eq('Cliente no encontrado')
       end
     end
   end
@@ -199,7 +200,7 @@ RSpec.describe "Api::V1::Customers", type: :request do
 
         expect(response).to have_http_status(:created)
         expect(json_response[:success]).to be true
-        expect(json_response[:message]).to eq('Customer created successfully')
+        expect(json_response[:message]).to eq('Cliente creado exitosamente')
         expect(json_response[:data][:name]).to eq(valid_attributes[:name])
       end
     end
@@ -217,6 +218,14 @@ RSpec.describe "Api::V1::Customers", type: :request do
         expect(response).to have_http_status(:unprocessable_content)
         expect(json_response[:success]).to be false
         expect(json_response[:errors]).to be_present
+      end
+
+      it 'returns validation errors in Spanish' do
+        post '/api/v1/customers', params: { customer: { phone: '1234' } }, headers: auth_headers(user)
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(json_response[:errors]).to include('Nombre no puede estar en blanco')
+        expect(json_response[:message]).to eq('Error al crear el cliente')
       end
     end
 
@@ -257,7 +266,7 @@ RSpec.describe "Api::V1::Customers", type: :request do
       it 'returns success response' do
         expect(response).to have_http_status(:ok)
         expect(json_response[:success]).to be true
-        expect(json_response[:message]).to eq('Customer updated successfully')
+        expect(json_response[:message]).to eq('Cliente actualizado exitosamente')
       end
     end
 
@@ -288,7 +297,7 @@ RSpec.describe "Api::V1::Customers", type: :request do
 
         expect(response).to have_http_status(:ok)
         expect(json_response[:success]).to be true
-        expect(json_response[:message]).to eq('Customer deleted successfully')
+        expect(json_response[:message]).to eq('Cliente eliminado exitosamente')
       end
     end
 
@@ -306,7 +315,8 @@ RSpec.describe "Api::V1::Customers", type: :request do
 
         expect(response).to have_http_status(:unprocessable_content)
         expect(json_response[:success]).to be false
-        expect(json_response[:errors]).to include('Cannot delete customer with associated vehicles')
+        expect(json_response[:errors]).to include('No se puede eliminar un cliente con vehículos asociados')
+        expect(json_response[:message]).to eq('Error al eliminar el cliente')
       end
     end
 

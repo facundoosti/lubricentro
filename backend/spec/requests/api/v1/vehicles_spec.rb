@@ -175,7 +175,8 @@ RSpec.describe "Api::V1::Vehicles", type: :request do
       it 'returns not found error' do
         expect(response).to have_http_status(:not_found)
         expect(json_response[:success]).to be false
-        expect(json_response[:errors]).to include('Vehicle not found')
+        expect(json_response[:errors]).to include('Vehículo no encontrado')
+        expect(json_response[:message]).to eq('Vehículo no encontrado')
       end
     end
 
@@ -200,7 +201,7 @@ RSpec.describe "Api::V1::Vehicles", type: :request do
 
         expect(response).to have_http_status(:created)
         expect(json_response[:success]).to be true
-        expect(json_response[:message]).to eq('Vehicle created successfully')
+        expect(json_response[:message]).to eq('Vehículo creado exitosamente')
         expect(json_response[:data][:brand]).to eq(valid_attributes[:brand])
         expect(json_response[:data][:license_plate]).to eq(valid_attributes[:license_plate])
       end
@@ -220,13 +221,21 @@ RSpec.describe "Api::V1::Vehicles", type: :request do
         expect(json_response[:success]).to be false
         expect(json_response[:errors]).to be_present
       end
+
+      it 'names the missing customer in Spanish' do
+        post '/api/v1/vehicles', params: { vehicle: valid_attributes.except(:customer_id) }, headers: auth_headers(user)
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(json_response[:errors]).to include('Cliente debe existir')
+        expect(json_response[:message]).to eq('Error al crear el vehículo')
+      end
     end
 
     context 'with a year out of range' do
       it 'returns 422 with a year error' do
         post '/api/v1/vehicles', params: { vehicle: valid_attributes.merge(year: '1900') }, headers: auth_headers(user)
         expect(response).to have_http_status(:unprocessable_content)
-        expect(json_response[:errors].join).to match(/Year/)
+        expect(json_response[:errors]).to include(match(/\AAño debe estar entre \d{4} y \d{4}\z/))
       end
     end
 
@@ -240,7 +249,7 @@ RSpec.describe "Api::V1::Vehicles", type: :request do
         post '/api/v1/vehicles', params: { vehicle: duplicate_params }, headers: auth_headers(user)
 
         expect(response).to have_http_status(:unprocessable_content)
-        expect(json_response[:errors]).to include(match(/license plate.*taken/i))
+        expect(json_response[:errors]).to include('Patente ya está en uso')
       end
     end
 
@@ -271,7 +280,7 @@ RSpec.describe "Api::V1::Vehicles", type: :request do
       it 'returns success response' do
         expect(response).to have_http_status(:ok)
         expect(json_response[:success]).to be true
-        expect(json_response[:message]).to eq('Vehicle updated successfully')
+        expect(json_response[:message]).to eq('Vehículo actualizado exitosamente')
       end
     end
 
@@ -344,6 +353,7 @@ RSpec.describe "Api::V1::Vehicles", type: :request do
 
       it 'returns not_found' do
         expect(response).to have_http_status(:not_found)
+        expect(json_response[:message]).to eq('Vehículo no encontrado')
       end
     end
 
@@ -363,8 +373,10 @@ RSpec.describe "Api::V1::Vehicles", type: :request do
     context 'when plate is too short' do
       before { get "/api/v1/vehicles/lookup", params: { plate: "AB1" }, headers: auth_headers(user) }
 
-      it 'returns bad_request' do
+      it 'returns bad_request in Spanish' do
         expect(response).to have_http_status(:bad_request)
+        expect(json_response[:errors]).to eq([ 'La patente debe tener al menos 6 caracteres' ])
+        expect(json_response[:message]).to eq('Patente inválida')
       end
     end
 

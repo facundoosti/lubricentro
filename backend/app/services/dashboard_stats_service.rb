@@ -253,7 +253,7 @@ class DashboardStatsService
         .sum(:quantity))
 
       {
-        month: month.strftime("%b"),
+        month: I18n.l(month, format: "%b"),
         services: services_count,
         revenue: revenue,
         services_performed: services_performed,

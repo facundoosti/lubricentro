@@ -55,6 +55,8 @@ RSpec.describe "Api::V1::Products", type: :request do
         get api_v1_product_url(id: 999_999), headers: auth_headers(user)
         expect(response).to have_http_status(:not_found)
         expect(json_response[:success]).to be(false)
+        expect(json_response[:message]).to eq("Producto no encontrado")
+        expect(json_response[:errors]).to include("Producto no encontrado")
       end
     end
 
@@ -78,6 +80,7 @@ RSpec.describe "Api::V1::Products", type: :request do
         post api_v1_products_url, params: { product: valid_attributes }, headers: auth_headers(user)
         expect(response).to have_http_status(:created)
         expect(json_response[:data][:name]).to eq(valid_attributes[:name])
+        expect(json_response[:message]).to eq('Producto creado exitosamente')
       end
     end
 
@@ -97,7 +100,7 @@ RSpec.describe "Api::V1::Products", type: :request do
         post api_v1_products_url, params: { product: valid_attributes.merge(iva_rate: "15") }, headers: auth_headers(user)
         expect(response).to have_http_status(:unprocessable_content)
         expect(json_response[:success]).to be(false)
-        expect(json_response[:errors]).to be_present
+        expect(json_response[:errors]).to include("IVA debe ser 21 o 10,5")
       end
     end
 
@@ -112,6 +115,12 @@ RSpec.describe "Api::V1::Products", type: :request do
         post api_v1_products_url, params: { product: invalid_attributes }, headers: auth_headers(user)
         expect(response).to have_http_status(:unprocessable_content)
         expect(json_response[:errors]).to be_present
+      end
+
+      it "returns the validation errors in Spanish" do
+        post api_v1_products_url, params: { product: invalid_attributes }, headers: auth_headers(user)
+        expect(json_response[:message]).to eq("Error al crear el producto")
+        expect(json_response[:errors]).to include("Nombre no puede estar en blanco")
       end
     end
 

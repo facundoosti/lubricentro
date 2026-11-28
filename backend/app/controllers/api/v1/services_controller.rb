@@ -25,9 +25,9 @@ class Api::V1::ServicesController < ApplicationController
 
     if @service.save
       @serializer = ServiceSerializer.render_as_hash(@service)
-      render_json(@serializer, message: "Service created successfully", status: :created)
+      render_json(@serializer, message: "Servicio creado exitosamente", status: :created)
     else
-      render_json({}, message: "Error creating service", errors: @service.errors.full_messages, status: :unprocessable_content)
+      render_json({}, message: "Error al crear el servicio", errors: @service.errors.full_messages, status: :unprocessable_content)
     end
   end
 
@@ -35,9 +35,9 @@ class Api::V1::ServicesController < ApplicationController
   def update
     if @service.update(service_params)
       @serializer = ServiceSerializer.render_as_hash(@service)
-      render_json(@serializer, message: "Service updated successfully")
+      render_json(@serializer, message: "Servicio actualizado exitosamente")
     else
-      render_json({}, message: "Error updating service", errors: @service.errors.full_messages, status: :unprocessable_content)
+      render_json({}, message: "Error al actualizar el servicio", errors: @service.errors.full_messages, status: :unprocessable_content)
     end
   end
 
@@ -45,12 +45,12 @@ class Api::V1::ServicesController < ApplicationController
   def destroy
     # Verificar si tiene service_records asociados
     if @service.service_record_items.exists?
-      render_json({}, errors: [ "Cannot delete service with associated records" ], message: "Error deleting service", status: :unprocessable_content)
+      render_json({}, errors: [ "No se puede eliminar un servicio con registros asociados" ], message: "Error al eliminar el servicio", status: :unprocessable_content)
       return
     end
 
     @service.destroy
-    render_json({}, message: "Service deleted successfully")
+    render_json({}, message: "Servicio eliminado exitosamente")
   end
 
   private
@@ -58,7 +58,7 @@ class Api::V1::ServicesController < ApplicationController
   def set_service
     @service = Service.find(params[:id])
   rescue ActiveRecord::RecordNotFound
-    render_json({}, message: "Service not found", errors: [ "Service not found" ], status: :not_found)
+    render_json({}, message: "Servicio no encontrado", errors: [ "Servicio no encontrado" ], status: :not_found)
   end
 
   def service_params

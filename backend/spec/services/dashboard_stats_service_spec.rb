@@ -202,6 +202,13 @@ RSpec.describe DashboardStatsService do
       )
     end
 
+    it 'labels monthly_services with Spanish abbreviated month names' do
+      travel_to Date.new(2026, 2, 15) do
+        months = described_class.calculate_trends[:monthly_services].pluck(:month)
+        expect(months).to eq(%w[sep oct nov dic ene feb])
+      end
+    end
+
     it 'returns service_product_ratio with zero values when no data' do
       ServiceRecordItem.delete_all
       trends = described_class.calculate_trends

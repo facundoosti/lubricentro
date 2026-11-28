@@ -37,7 +37,7 @@ class Api::V1::VehiclesController < ApplicationController
     plate = params[:plate].to_s.strip
 
     if plate.length < 6
-      render_json({ errors: [ "Plate must be at least 6 characters" ] }, message: "Invalid plate", status: :bad_request)
+      render_json({ errors: [ "La patente debe tener al menos 6 caracteres" ] }, message: "Patente inválida", status: :bad_request)
       return
     end
 
@@ -45,11 +45,11 @@ class Api::V1::VehiclesController < ApplicationController
 
     case result[:status]
     when "found"
-      render_json({ vehicle: result }, message: "Vehicle found")
+      render_json({ vehicle: result }, message: "Vehículo encontrado")
     when "not_found"
-      render_json({ vehicle: nil }, message: "Vehicle not found", status: :not_found)
+      render_json({ vehicle: nil }, message: "Vehículo no encontrado", status: :not_found)
     else
-      render_json({ errors: [ result[:message] ] }, message: "Lookup failed", status: :service_unavailable)
+      render_json({ errors: [ result[:message] ] }, message: "Error al consultar la patente", status: :service_unavailable)
     end
   end
 
@@ -59,9 +59,9 @@ class Api::V1::VehiclesController < ApplicationController
 
     if @vehicle.save
       @serializer = VehicleSerializer.render_as_hash(@vehicle, view: :with_customer)
-      render_json(@serializer, message: "Vehicle created successfully", status: :created)
+      render_json(@serializer, message: "Vehículo creado exitosamente", status: :created)
     else
-      render_json({ errors: @vehicle.errors.full_messages }, message: "Error creating vehicle", status: :unprocessable_content)
+      render_json({ errors: @vehicle.errors.full_messages }, message: "Error al crear el vehículo", status: :unprocessable_content)
     end
   end
 
@@ -69,9 +69,9 @@ class Api::V1::VehiclesController < ApplicationController
   def update
     if @vehicle.update(vehicle_params)
       @serializer = VehicleSerializer.render_as_hash(@vehicle, view: :with_customer)
-      render_json(@serializer, message: "Vehicle updated successfully")
+      render_json(@serializer, message: "Vehículo actualizado exitosamente")
     else
-      render_json({ errors: @vehicle.errors.full_messages }, message: "Error updating vehicle", status: :unprocessable_content)
+      render_json({ errors: @vehicle.errors.full_messages }, message: "Error al actualizar el vehículo", status: :unprocessable_content)
     end
   end
 
@@ -79,12 +79,12 @@ class Api::V1::VehiclesController < ApplicationController
   def destroy
     # TODO: Verificar si tiene turnos o atenciones asociadas
     # if @vehicle.appointments.exists? || @vehicle.service_records.exists?
-    #   render_json({ errors: ["Cannot delete vehicle with associated appointments or service records"] }, message: "Error deleting vehicle", status: :unprocessable_content)
+    #   render_json({ errors: ["No se puede eliminar un vehículo con turnos o servicios asociados"] }, message: "Error al eliminar el vehículo", status: :unprocessable_content)
     #   return
     # end
 
     @vehicle.destroy
-    render_json({}, message: "Vehicle deleted successfully")
+    render_json({}, message: "Vehículo eliminado exitosamente")
   end
 
   private
@@ -104,7 +104,7 @@ class Api::V1::VehiclesController < ApplicationController
   def set_vehicle
     @vehicle = Vehicle.find(params[:id])
   rescue ActiveRecord::RecordNotFound
-    render_json({ errors: [ "Vehicle not found" ] }, message: "Vehicle not found", status: :not_found)
+    render_json({ errors: [ "Vehículo no encontrado" ] }, message: "Vehículo no encontrado", status: :not_found)
   end
 
   def vehicle_params

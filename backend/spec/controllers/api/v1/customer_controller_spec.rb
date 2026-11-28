@@ -93,7 +93,7 @@ RSpec.describe Api::V1::CustomersController, type: :controller do
       it 'returns not found error' do
         expect(response).to have_http_status(:not_found)
         expect(json_response[:success]).to be false
-        expect(json_response[:errors]).to include('Customer not found')
+        expect(json_response[:errors]).to include('Cliente no encontrado')
       end
     end
   end
@@ -113,7 +113,7 @@ RSpec.describe Api::V1::CustomersController, type: :controller do
 
         expect(response).to have_http_status(:created)
         expect(json_response[:success]).to be true
-        expect(json_response[:message]).to eq('Customer created successfully')
+        expect(json_response[:message]).to eq('Cliente creado exitosamente')
         expect(json_response[:data][:name]).to eq(valid_attributes[:name])
       end
     end
@@ -147,7 +147,7 @@ RSpec.describe Api::V1::CustomersController, type: :controller do
         post :create, params: { customer: duplicate_params }
 
         expect(response).to have_http_status(:unprocessable_content)
-        expect(json_response[:errors]).to include(match(/email.*taken/i))
+        expect(json_response[:errors]).to include('Email ya está en uso')
       end
     end
   end
@@ -171,7 +171,7 @@ RSpec.describe Api::V1::CustomersController, type: :controller do
       it 'returns success response' do
         expect(response).to have_http_status(:ok)
         expect(json_response[:success]).to be true
-        expect(json_response[:message]).to eq('Customer updated successfully')
+        expect(json_response[:message]).to eq('Cliente actualizado exitosamente')
       end
     end
 
@@ -205,7 +205,7 @@ RSpec.describe Api::V1::CustomersController, type: :controller do
 
         expect(response).to have_http_status(:ok)
         expect(json_response[:success]).to be true
-        expect(json_response[:message]).to eq('Customer deleted successfully')
+        expect(json_response[:message]).to eq('Cliente eliminado exitosamente')
       end
     end
 
@@ -226,7 +226,7 @@ RSpec.describe Api::V1::CustomersController, type: :controller do
 
         expect(response).to have_http_status(:unprocessable_content)
         expect(json_response[:success]).to be false
-        expect(json_response[:errors]).to include(match(/associated vehicles/i))
+        expect(json_response[:errors]).to include('No se puede eliminar un cliente con vehículos asociados')
       end
     end
   end

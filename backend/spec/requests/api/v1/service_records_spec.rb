@@ -98,7 +98,7 @@ RSpec.describe "Api::V1::ServiceRecords", type: :request do
         expect(response).to have_http_status(:not_found)
         json_response = JSON.parse(response.body)
         expect(json_response["success"]).to be false
-        expect(json_response["message"]).to eq("Service record not found")
+        expect(json_response["message"]).to eq("Atención no encontrada")
       end
     end
 
@@ -127,7 +127,7 @@ RSpec.describe "Api::V1::ServiceRecords", type: :request do
         post "/api/v1/service_records", params: { service_record: valid_attributes }, headers: auth_headers(user)
         json_response = JSON.parse(response.body)
         expect(json_response["success"]).to be true
-        expect(json_response["message"]).to eq("Service record created successfully")
+        expect(json_response["message"]).to eq("Atención creada exitosamente")
       end
     end
 
@@ -147,7 +147,7 @@ RSpec.describe "Api::V1::ServiceRecords", type: :request do
         post "/api/v1/service_records", params: { service_record: invalid_attributes }, headers: auth_headers(user)
         json_response = JSON.parse(response.body)
         expect(json_response["success"]).to be false
-        expect(json_response["message"]).to eq("Failed to create service record")
+        expect(json_response["message"]).to eq("Error al crear la atención")
       end
     end
 
@@ -170,7 +170,7 @@ RSpec.describe "Api::V1::ServiceRecords", type: :request do
           }, headers: auth_headers(user)
           expect(response).to have_http_status(:not_found)
           json_response = JSON.parse(response.body)
-          expect(json_response["message"]).to eq("Customer not found")
+          expect(json_response["message"]).to eq("Cliente no encontrado")
         end
       end
     end
@@ -194,7 +194,7 @@ RSpec.describe "Api::V1::ServiceRecords", type: :request do
           }, headers: auth_headers(user)
           expect(response).to have_http_status(:not_found)
           json_response = JSON.parse(response.body)
-          expect(json_response["message"]).to eq("Vehicle not found")
+          expect(json_response["message"]).to eq("Vehículo no encontrado")
         end
       end
     end
@@ -407,7 +407,7 @@ RSpec.describe "Api::V1::ServiceRecords", type: :request do
         expect(response).to have_http_status(:ok)
         json_response = JSON.parse(response.body)
         expect(json_response["success"]).to be true
-        expect(json_response["message"]).to eq("Service record updated successfully")
+        expect(json_response["message"]).to eq("Atención actualizada exitosamente")
       end
     end
 
@@ -476,7 +476,7 @@ RSpec.describe "Api::V1::ServiceRecords", type: :request do
       expect(response).to have_http_status(:ok)
       json_response = JSON.parse(response.body)
       expect(json_response["success"]).to be true
-      expect(json_response["message"]).to eq("Service record deleted successfully")
+      expect(json_response["message"]).to eq("Atención eliminada exitosamente")
     end
 
     context "without authentication" do

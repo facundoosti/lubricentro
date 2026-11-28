@@ -39,7 +39,7 @@ class Api::V1::AppointmentsController < ApplicationController
       success: true,
       data: AppointmentSerializer.render_as_hash(@appointments, view: :formatted),
       pagination: pagy_metadata(@pagy),
-      message: "Appointments retrieved successfully"
+      message: "Turnos obtenidos exitosamente"
     }
   end
 
@@ -48,7 +48,7 @@ class Api::V1::AppointmentsController < ApplicationController
     render json: {
       success: true,
       data: AppointmentSerializer.render_as_hash(@appointment, view: :with_details),
-      message: "Appointment retrieved successfully"
+      message: "Turno obtenido exitosamente"
     }
   end
 
@@ -60,13 +60,13 @@ class Api::V1::AppointmentsController < ApplicationController
       render json: {
         success: true,
         data: AppointmentSerializer.render_as_hash(@appointment, view: :formatted),
-        message: "Appointment created successfully"
+        message: "Turno creado exitosamente"
       }, status: :created
     else
       render json: {
         success: false,
         errors: @appointment.errors.full_messages,
-        message: "Failed to create appointment"
+        message: "Error al crear el turno"
       }, status: :unprocessable_content
     end
   end
@@ -77,13 +77,13 @@ class Api::V1::AppointmentsController < ApplicationController
       render json: {
         success: true,
         data: AppointmentSerializer.render_as_hash(@appointment, view: :formatted),
-        message: "Appointment updated successfully"
+        message: "Turno actualizado exitosamente"
       }
     else
       render json: {
         success: false,
         errors: @appointment.errors.full_messages,
-        message: "Failed to update appointment"
+        message: "Error al actualizar el turno"
       }, status: :unprocessable_content
     end
   end
@@ -93,13 +93,13 @@ class Api::V1::AppointmentsController < ApplicationController
     if @appointment.destroy
       render json: {
         success: true,
-        message: "Appointment deleted successfully"
+        message: "Turno eliminado exitosamente"
       }
     else
       render json: {
         success: false,
         errors: @appointment.errors.full_messages,
-        message: "Failed to delete appointment"
+        message: "Error al eliminar el turno"
       }, status: :unprocessable_content
     end
   end
@@ -113,7 +113,7 @@ class Api::V1::AppointmentsController < ApplicationController
       success: true,
       data: AppointmentSerializer.render_as_hash(@appointments, view: :formatted),
       pagination: pagy_metadata(@pagy),
-      message: "Upcoming appointments retrieved successfully"
+      message: "Próximos turnos obtenidos exitosamente"
     }
   end
 
@@ -124,13 +124,13 @@ class Api::V1::AppointmentsController < ApplicationController
       render json: {
         success: true,
         data: AppointmentSerializer.render_as_hash(@appointment, view: :formatted),
-        message: "Appointment confirmed successfully"
+        message: "Turno confirmado exitosamente"
       }
     else
       render json: {
         success: false,
-        errors: [ "Appointment cannot be confirmed" ],
-        message: "Failed to confirm appointment"
+        errors: [ "El turno no se puede confirmar" ],
+        message: "Error al confirmar el turno"
       }, status: :unprocessable_content
     end
   end
@@ -142,13 +142,13 @@ class Api::V1::AppointmentsController < ApplicationController
       render json: {
         success: true,
         data: AppointmentSerializer.render_as_hash(@appointment, view: :formatted),
-        message: "Appointment completed successfully"
+        message: "Turno completado exitosamente"
       }
     else
       render json: {
         success: false,
-        errors: [ "Appointment cannot be completed" ],
-        message: "Failed to complete appointment"
+        errors: [ "El turno no se puede completar" ],
+        message: "Error al completar el turno"
       }, status: :unprocessable_content
     end
   end
@@ -160,13 +160,13 @@ class Api::V1::AppointmentsController < ApplicationController
       render json: {
         success: true,
         data: AppointmentSerializer.render_as_hash(@appointment, view: :formatted),
-        message: "Appointment cancelled successfully"
+        message: "Turno cancelado exitosamente"
       }
     else
       render json: {
         success: false,
-        errors: [ "Appointment cannot be cancelled" ],
-        message: "Failed to cancel appointment"
+        errors: [ "El turno no se puede cancelar" ],
+        message: "Error al cancelar el turno"
       }, status: :unprocessable_content
     end
   end
@@ -178,8 +178,8 @@ class Api::V1::AppointmentsController < ApplicationController
   rescue ActiveRecord::RecordNotFound
     render json: {
       success: false,
-      errors: [ "Appointment not found" ],
-      message: "Appointment not found"
+      errors: [ "Turno no encontrado" ],
+      message: "Turno no encontrado"
     }, status: :not_found
   end
 

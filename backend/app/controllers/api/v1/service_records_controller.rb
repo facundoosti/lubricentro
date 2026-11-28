@@ -32,11 +32,11 @@ class Api::V1::ServiceRecordsController < ApplicationController
   # POST /api/v1/service_records
   def create
     if params[:customer_id].present?
-      return render_json({ errors: [ "Customer not found" ] }, message: "Customer not found", status: :not_found) unless Customer.exists?(id: params[:customer_id])
+      return render_json({ errors: [ "Cliente no encontrado" ] }, message: "Cliente no encontrado", status: :not_found) unless Customer.exists?(id: params[:customer_id])
     end
 
     if params[:vehicle_id].present?
-      return render_json({ errors: [ "Vehicle not found" ] }, message: "Vehicle not found", status: :not_found) unless Vehicle.exists?(id: params[:vehicle_id])
+      return render_json({ errors: [ "Vehículo no encontrado" ] }, message: "Vehículo no encontrado", status: :not_found) unless Vehicle.exists?(id: params[:vehicle_id])
     end
 
     @service_record = ServiceRecord.new(service_record_params)
@@ -45,9 +45,9 @@ class Api::V1::ServiceRecordsController < ApplicationController
     if save_and_approve_budget(@service_record)
       complete_linked_appointment(@service_record)
       @serializer = ServiceRecordSerializer.render_as_hash(@service_record.reload, view: :with_details)
-      render_json(@serializer, message: "Service record created successfully", status: :created)
+      render_json(@serializer, message: "Atención creada exitosamente", status: :created)
     else
-      render_json({ errors: @service_record.errors.full_messages }, message: "Failed to create service record", status: :unprocessable_content)
+      render_json({ errors: @service_record.errors.full_messages }, message: "Error al crear la atención", status: :unprocessable_content)
     end
   end
 
@@ -55,19 +55,19 @@ class Api::V1::ServiceRecordsController < ApplicationController
   def update
     if @service_record.update(service_record_params)
       @serializer = ServiceRecordSerializer.render_as_hash(@service_record.reload, view: :with_details)
-      render_json(@serializer, message: "Service record updated successfully")
+      render_json(@serializer, message: "Atención actualizada exitosamente")
     else
-      render_json({ errors: @service_record.errors.full_messages }, message: "Failed to update service record", status: :unprocessable_content)
+      render_json({ errors: @service_record.errors.full_messages }, message: "Error al actualizar la atención", status: :unprocessable_content)
     end
   rescue ActiveRecord::RecordNotFound
     # items_attributes con un id que no pertenece a esta atención
-    render_json({ errors: [ "Service record item not found" ] }, message: "Service record item not found", status: :not_found)
+    render_json({ errors: [ "Ítem de la atención no encontrado" ] }, message: "Ítem de la atención no encontrado", status: :not_found)
   end
 
   # DELETE /api/v1/service_records/:id
   def destroy
     @service_record.destroy
-    render_json({}, message: "Service record deleted successfully")
+    render_json({}, message: "Atención eliminada exitosamente")
   end
 
   # GET /api/v1/service_records/overdue
@@ -77,7 +77,7 @@ class Api::V1::ServiceRecordsController < ApplicationController
     render json: {
       success: true,
       data: ServiceRecordSerializer.render_as_hash(@service_records, view: :summary),
-      message: "Overdue service records retrieved successfully"
+      message: "Servicios vencidos obtenidos exitosamente"
     }
   end
 
@@ -88,7 +88,7 @@ class Api::V1::ServiceRecordsController < ApplicationController
     render json: {
       success: true,
       data: ServiceRecordSerializer.render_as_hash(@service_records, view: :summary),
-      message: "Upcoming service records retrieved successfully"
+      message: "Próximos servicios obtenidos exitosamente"
     }
   end
 
@@ -104,11 +104,11 @@ class Api::V1::ServiceRecordsController < ApplicationController
       data: {
         total_records: total_records,
         total_amount: total_amount,
-        formatted_total_amount: ActionController::Base.helpers.number_to_currency(total_amount, unit: "$", separator: ",", delimiter: "."),
+        formatted_total_amount: ActionController::Base.helpers.number_to_currency(total_amount, unit: "$", separator: ",", delimiter: ".", format: "%u%n"),
         overdue_count: overdue_count,
         upcoming_count: upcoming_count
       },
-      message: "Statistics retrieved successfully"
+      message: "Estadísticas obtenidas exitosamente"
     }
   end
 
@@ -117,7 +117,7 @@ class Api::V1::ServiceRecordsController < ApplicationController
   def set_service_record
     @service_record = ServiceRecord.find(params[:id])
   rescue ActiveRecord::RecordNotFound
-    render_json({ errors: [ "Service record not found" ] }, message: "Service record not found", status: :not_found)
+    render_json({ errors: [ "Atención no encontrada" ] }, message: "Atención no encontrada", status: :not_found)
   end
 
   # Ítems copiados del presupuesto de origen: conservan su alícuota aunque sea un % anterior.

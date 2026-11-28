@@ -14,6 +14,9 @@ gem "puma", ">= 5.0"
 # Pagination gem for efficient pagination
 gem "pagy", "~> 8.0"
 
+# Spanish translations for ActiveModel, dates and numbers
+gem "rails-i18n", "~> 8.0"
+
 # JSON serialization with Blueprint
 gem "blueprinter", "~> 1.0"
 

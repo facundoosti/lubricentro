@@ -33,7 +33,7 @@ class Vehicle < ApplicationRecord
   validates :brand, presence: true, length: { minimum: 2, maximum: 50 }
   validates :model, presence: true, length: { minimum: 2, maximum: 50 }
   validates :license_plate, presence: true, uniqueness: { case_sensitive: false },
-            format: { with: /\A[A-Za-z0-9\s]{6,10}\z/, message: "invalid format" }
+            format: { with: /\A[A-Za-z0-9\s]{6,10}\z/, message: "tiene un formato inválido" }
   validates :year, presence: true, length: { is: 4 }
   # Solo al crear o cambiar el año: los vehículos viejos fuera de rango se siguen pudiendo editar.
   validate :year_within_range, if: -> { new_record? || year_changed? }
@@ -72,6 +72,6 @@ class Vehicle < ApplicationRecord
     max_year = Date.current.year + 1
     return if year.to_s.match?(/\A\d{4}\z/) && year.to_i.between?(MIN_YEAR, max_year)
 
-    errors.add(:year, "must be between #{MIN_YEAR} and #{max_year}")
+    errors.add(:year, "debe estar entre #{MIN_YEAR} y #{max_year}")
   end
 end

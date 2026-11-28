@@ -138,8 +138,8 @@ RSpec.describe "Api::V1::Services", type: :request do
         parsed_response = JSON.parse(response.body, symbolize_names: true)
 
         expect(parsed_response[:success]).to be false
-        expect(parsed_response[:message]).to eq("Service not found")
-        expect(parsed_response[:errors]).to include("Service not found")
+        expect(parsed_response[:message]).to eq("Servicio no encontrado")
+        expect(parsed_response[:errors]).to include("Servicio no encontrado")
       end
     end
 
@@ -179,7 +179,7 @@ RSpec.describe "Api::V1::Services", type: :request do
         expect(parsed_response[:data][:name]).to eq(valid_attributes[:name])
         expect(parsed_response[:data][:description]).to eq(valid_attributes[:description])
         expect(parsed_response[:data][:base_price]).to eq("#{valid_attributes[:base_price]}.0")
-        expect(parsed_response[:message]).to eq("Service created successfully")
+        expect(parsed_response[:message]).to eq("Servicio creado exitosamente")
       end
     end
 
@@ -208,8 +208,8 @@ RSpec.describe "Api::V1::Services", type: :request do
 
         expect(parsed_response[:success]).to be false
         expect(parsed_response[:errors]).to be_an(Array)
-        expect(parsed_response[:errors]).to include("Name can't be blank")
-        expect(parsed_response[:errors]).to include("Base price must be greater than 0")
+        expect(parsed_response[:errors]).to include("Nombre no puede estar en blanco")
+        expect(parsed_response[:errors]).to include("Precio base debe ser mayor que 0")
       end
     end
 
@@ -246,7 +246,7 @@ RSpec.describe "Api::V1::Services", type: :request do
         expect(response).to have_http_status(:ok)
         parsed_response = JSON.parse(response.body, symbolize_names: true)
         expect(parsed_response[:success]).to be true
-        expect(parsed_response[:message]).to eq("Service updated successfully")
+        expect(parsed_response[:message]).to eq("Servicio actualizado exitosamente")
       end
     end
 
@@ -289,7 +289,7 @@ RSpec.describe "Api::V1::Services", type: :request do
         expect(response).to have_http_status(:ok)
         parsed_response = JSON.parse(response.body, symbolize_names: true)
         expect(parsed_response[:success]).to be true
-        expect(parsed_response[:message]).to eq("Service deleted successfully")
+        expect(parsed_response[:message]).to eq("Servicio eliminado exitosamente")
       end
     end
 
@@ -311,7 +311,7 @@ RSpec.describe "Api::V1::Services", type: :request do
         expect(response).to have_http_status(:unprocessable_content)
         parsed_response = JSON.parse(response.body, symbolize_names: true)
         expect(parsed_response[:success]).to be false
-        expect(parsed_response[:errors]).to include("Cannot delete service with associated records")
+        expect(parsed_response[:errors]).to include("No se puede eliminar un servicio con registros asociados")
       end
     end
 

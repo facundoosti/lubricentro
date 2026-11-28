@@ -1,5 +1,5 @@
-# La app corre con locale :en; los textos visibles van en español.
-en:
+# Atributos y mensajes de turnos (con artículo, como en el fix 2c98255).
+es:
   activerecord:
     attributes:
       appointment:

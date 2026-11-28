@@ -21,23 +21,23 @@ class Api::V1::ProductsController < ApplicationController
   def create
     @product = Product.new(product_params)
     if @product.save
-      render_json(ProductSerializer.render_as_hash(@product), message: "Product created successfully", status: :created)
+      render_json(ProductSerializer.render_as_hash(@product), message: "Producto creado exitosamente", status: :created)
     else
-      render_json({}, message: "Error creating product", errors: @product.errors.full_messages, status: :unprocessable_content)
+      render_json({}, message: "Error al crear el producto", errors: @product.errors.full_messages, status: :unprocessable_content)
     end
   end
 
   def update
     if @product.update(product_params)
-      render_json(ProductSerializer.render_as_hash(@product), message: "Product updated successfully")
+      render_json(ProductSerializer.render_as_hash(@product), message: "Producto actualizado exitosamente")
     else
-      render_json({}, message: "Error updating product", errors: @product.errors.full_messages, status: :unprocessable_content)
+      render_json({}, message: "Error al actualizar el producto", errors: @product.errors.full_messages, status: :unprocessable_content)
     end
   end
 
   def destroy
     @product.destroy
-    render_json({}, message: "Product deleted successfully")
+    render_json({}, message: "Producto eliminado exitosamente")
   end
 
   def brands
@@ -194,7 +194,7 @@ class Api::V1::ProductsController < ApplicationController
   def set_product
     @product = Product.find(params[:id])
   rescue ActiveRecord::RecordNotFound
-    render_json({}, message: "Product not found", errors: [ "Product not found" ], status: :not_found)
+    render_json({}, message: "Producto no encontrado", errors: [ "Producto no encontrado" ], status: :not_found)
   end
 
   def product_params

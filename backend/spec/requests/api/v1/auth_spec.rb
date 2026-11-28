@@ -50,7 +50,7 @@ RSpec.describe 'Api::V1::Auth', type: :request do
 
         json_response = JSON.parse(response.body)
         expect(json_response['success']).to be false
-        expect(json_response['errors']).to include('Email has already been taken')
+        expect(json_response['errors']).to include('Email ya está en uso')
       end
 
       it 'returns error for invalid email format' do
@@ -63,7 +63,7 @@ RSpec.describe 'Api::V1::Auth', type: :request do
         expect(response).to have_http_status(:unprocessable_content)
 
         json_response = JSON.parse(response.body)
-        expect(json_response['errors']).to include('Email is invalid')
+        expect(json_response['errors']).to include('Email no es válido')
       end
     end
 
@@ -81,7 +81,7 @@ RSpec.describe 'Api::V1::Auth', type: :request do
         expect(response).to have_http_status(:unprocessable_content)
 
         json_response = JSON.parse(response.body)
-        expect(json_response['errors']).to include('Password is too short (minimum is 6 characters)')
+        expect(json_response['errors']).to include('Contraseña es demasiado corto (6 caracteres mínimo)')
       end
 
       it 'returns error for password mismatch' do
@@ -94,7 +94,7 @@ RSpec.describe 'Api::V1::Auth', type: :request do
         expect(response).to have_http_status(:unprocessable_content)
 
         json_response = JSON.parse(response.body)
-        expect(json_response['errors']).to include("Password confirmation doesn't match Password")
+        expect(json_response['errors']).to include('Confirmación de contraseña no coincide')
       end
     end
 
@@ -109,7 +109,7 @@ RSpec.describe 'Api::V1::Auth', type: :request do
         expect(response).to have_http_status(:unprocessable_content)
 
         json_response = JSON.parse(response.body)
-        expect(json_response['errors']).to include("Name can't be blank")
+        expect(json_response['errors']).to include('Nombre no puede estar en blanco')
       end
 
       it 'returns error for missing email' do
@@ -122,7 +122,7 @@ RSpec.describe 'Api::V1::Auth', type: :request do
         expect(response).to have_http_status(:unprocessable_content)
 
         json_response = JSON.parse(response.body)
-        expect(json_response['errors']).to include("Email can't be blank")
+        expect(json_response['errors']).to include('Email no puede estar en blanco')
       end
     end
   end

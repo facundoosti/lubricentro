@@ -99,6 +99,8 @@ RSpec.describe 'Api::V1::Appointments', type: :request do
       expect(response).to have_http_status(:not_found)
       json_response = JSON.parse(response.body)
       expect(json_response['success']).to be false
+      expect(json_response['message']).to eq('Turno no encontrado')
+      expect(json_response['errors']).to eq([ 'Turno no encontrado' ])
     end
 
     context 'without authentication' do
@@ -272,6 +274,19 @@ RSpec.describe 'Api::V1::Appointments', type: :request do
       expect(json_response['data']['status']).to eq('confirmed')
     end
 
+    context 'when the appointment is completed' do
+      let(:appointment) { create(:appointment, status: 'completed', customer: customer, vehicle: vehicle) }
+
+      it 'returns 422 with Spanish errors' do
+        patch "/api/v1/appointments/#{appointment.id}/confirm", headers: auth_headers(user)
+
+        expect(response).to have_http_status(:unprocessable_content)
+        json_response = JSON.parse(response.body)
+        expect(json_response['errors']).to eq([ 'El turno no se puede confirmar' ])
+        expect(json_response['message']).to eq('Error al confirmar el turno')
+      end
+    end
+
     context 'without authentication' do
       it 'returns unauthorized' do
         patch "/api/v1/appointments/#{appointment.id}/confirm"
@@ -291,6 +306,19 @@ RSpec.describe 'Api::V1::Appointments', type: :request do
       expect(json_response['data']['status']).to eq('completed')
     end
 
+    context 'when the appointment is cancelled' do
+      let(:appointment) { create(:appointment, :cancelled, customer: customer, vehicle: vehicle) }
+
+      it 'returns 422 with Spanish errors' do
+        patch "/api/v1/appointments/#{appointment.id}/complete", headers: auth_headers(user)
+
+        expect(response).to have_http_status(:unprocessable_content)
+        json_response = JSON.parse(response.body)
+        expect(json_response['errors']).to eq([ 'El turno no se puede completar' ])
+        expect(json_response['message']).to eq('Error al completar el turno')
+      end
+    end
+
     context 'without authentication' do
       it 'returns unauthorized' do
         patch "/api/v1/appointments/#{appointment.id}/complete"
@@ -308,6 +336,19 @@ RSpec.describe 'Api::V1::Appointments', type: :request do
 
       expect(json_response['success']).to be true
       expect(json_response['data']['status']).to eq('cancelled')
+    end
+
+    context 'when the appointment is completed' do
+      let(:appointment) { create(:appointment, status: 'completed', customer: customer, vehicle: vehicle) }
+
+      it 'returns 422 with Spanish errors' do
+        patch "/api/v1/appointments/#{appointment.id}/cancel", headers: auth_headers(user)
+
+        expect(response).to have_http_status(:unprocessable_content)
+        json_response = JSON.parse(response.body)
+        expect(json_response['errors']).to eq([ 'El turno no se puede cancelar' ])
+        expect(json_response['message']).to eq('Error al cancelar el turno')
+      end
     end
 
     context 'without authentication' do

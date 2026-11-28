@@ -90,7 +90,7 @@ class ServiceRecord < ApplicationRecord
 
   public
   def formatted_total_amount
-    ActionController::Base.helpers.number_to_currency(total_amount, unit: "$", separator: ",", delimiter: ".")
+    ActionController::Base.helpers.number_to_currency(total_amount, unit: "$", separator: ",", delimiter: ".", format: "%u%n")
   end
 
   def formatted_service_date

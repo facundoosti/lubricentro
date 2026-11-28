@@ -26,9 +26,9 @@ class Api::V1::CustomersController < ApplicationController
 
     if @customer.save
       @serializer = CustomerSerializer.render_as_hash(@customer)
-      render_json(@serializer, message: "Customer created successfully", status: :created)
+      render_json(@serializer, message: "Cliente creado exitosamente", status: :created)
     else
-      render_json({ errors: @customer.errors.full_messages }, message: "Error creating customer", status: :unprocessable_content)
+      render_json({ errors: @customer.errors.full_messages }, message: "Error al crear el cliente", status: :unprocessable_content)
     end
   end
 
@@ -36,9 +36,9 @@ class Api::V1::CustomersController < ApplicationController
   def update
     if @customer.update(customer_params)
       @serializer = CustomerSerializer.render_as_hash(@customer)
-      render_json(@serializer, message: "Customer updated successfully")
+      render_json(@serializer, message: "Cliente actualizado exitosamente")
     else
-      render_json({ errors: @customer.errors.full_messages }, message: "Error updating customer", status: :unprocessable_content)
+      render_json({ errors: @customer.errors.full_messages }, message: "Error al actualizar el cliente", status: :unprocessable_content)
     end
   end
 
@@ -46,12 +46,12 @@ class Api::V1::CustomersController < ApplicationController
   def destroy
     # Verificar si tiene vehículos asociados
     if @customer.vehicles.exists?
-      render_json({ errors: [ "Cannot delete customer with associated vehicles" ] }, message: "Error deleting customer", status: :unprocessable_content)
+      render_json({ errors: [ "No se puede eliminar un cliente con vehículos asociados" ] }, message: "Error al eliminar el cliente", status: :unprocessable_content)
       return
     end
 
     @customer.destroy
-    render_json({}, message: "Customer deleted successfully")
+    render_json({}, message: "Cliente eliminado exitosamente")
   end
 
   private
@@ -59,13 +59,13 @@ class Api::V1::CustomersController < ApplicationController
   def set_customer
     @customer = Customer.find(params[:id])
   rescue ActiveRecord::RecordNotFound
-    render_json({ errors: [ "Customer not found" ] }, message: "Customer not found", status: :not_found)
+    render_json({ errors: [ "Cliente no encontrado" ] }, message: "Cliente no encontrado", status: :not_found)
   end
 
   def set_customer_with_vehicles
     @customer = Customer.includes(vehicles: :image_attachment).find(params[:id])
   rescue ActiveRecord::RecordNotFound
-    render_json({ errors: [ "Customer not found" ] }, message: "Customer not found", status: :not_found)
+    render_json({ errors: [ "Cliente no encontrado" ] }, message: "Cliente no encontrado", status: :not_found)
   end
 
   def customer_params
