@@ -147,7 +147,20 @@ RSpec.describe 'Api::V1::Appointments', type: :request do
         json_response = JSON.parse(response.body)
 
         expect(json_response['success']).to be false
-        expect(json_response['errors']).to include('Scheduled at must be in the future')
+        expect(json_response['errors']).to include('La fecha del turno debe ser futura')
+      end
+
+      it 'returns Spanish errors when required fields are missing' do
+        post '/api/v1/appointments',
+             params: { appointment: { notes: 'x' } },
+             headers: auth_headers(user)
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(JSON.parse(response.body)['errors']).to contain_exactly(
+          'El cliente es obligatorio',
+          'El vehículo es obligatorio',
+          'La fecha del turno es obligatoria'
+        )
       end
     end
 

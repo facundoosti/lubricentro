@@ -83,7 +83,7 @@ class Appointment < ApplicationRecord
 
   def scheduled_at_must_be_in_future
     if scheduled_at.present? && scheduled_at <= Time.current
-      errors.add(:scheduled_at, "must be in the future")
+      errors.add(:scheduled_at, :in_past)
     end
   end
 end

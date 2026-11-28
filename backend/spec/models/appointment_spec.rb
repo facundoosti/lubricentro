@@ -54,13 +54,13 @@ RSpec.describe Appointment, type: :model do
         it 'is invalid when scheduled_at is in the past' do
           appointment = build(:appointment, customer: customer, vehicle: vehicle, scheduled_at: 1.day.ago)
           expect(appointment).not_to be_valid
-          expect(appointment.errors[:scheduled_at]).to include('must be in the future')
+          expect(appointment.errors[:scheduled_at]).to include('debe ser futura')
         end
 
         it 'is invalid when scheduled_at is now' do
           appointment = build(:appointment, customer: customer, vehicle: vehicle, scheduled_at: Time.current)
           expect(appointment).not_to be_valid
-          expect(appointment.errors[:scheduled_at]).to include('must be in the future')
+          expect(appointment.errors[:scheduled_at]).to include('debe ser futura')
         end
       end
 

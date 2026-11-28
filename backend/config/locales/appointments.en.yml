@@ -1,0 +1,26 @@
+# La app corre con locale :en; los textos visibles van en español.
+en:
+  activerecord:
+    attributes:
+      appointment:
+        customer: "El cliente"
+        vehicle: "El vehículo"
+        scheduled_at: "La fecha del turno"
+        status: "El estado"
+        notes: "Las notas"
+    errors:
+      models:
+        appointment:
+          attributes:
+            customer:
+              required: "es obligatorio"
+            vehicle:
+              required: "es obligatorio"
+            scheduled_at:
+              blank: "es obligatoria"
+              in_past: "debe ser futura"
+            status:
+              blank: "es obligatorio"
+              inclusion: "no es válido"
+            notes:
+              too_long: "son demasiado largas (máximo %{count} caracteres)"
